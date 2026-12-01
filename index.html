@@ -713,6 +713,26 @@ html,body,#root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grays
 
     .marcia-footer .marcia-footer-credit { text-align: center; }
   </style>
+  <style id="marcia-rodape-responsivo">
+    .marcia-footer .marcia-footer-inner {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+    }
+
+    .marcia-footer .marcia-footer-credit { text-align: right; }
+
+    @media (max-width: 42rem) {
+      .marcia-footer .marcia-footer-inner {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .marcia-footer .marcia-footer-credit { text-align: center; }
+    }
+  </style>
 </head>
 
 <body>
