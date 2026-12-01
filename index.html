@@ -675,6 +675,26 @@ html,body,#root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grays
       }
     }
   </style>
+  <style id="marcia-card-mobile-photos">
+    @media (max-width: 42rem) {
+      #links .card:has(> .card-media) {
+        --card-copy-padding: clamp(0.9rem, 1.3vw, 1.25rem);
+        padding: 0;
+        overflow: hidden;
+      }
+
+      #links .card:has(> .card-media) > .stack {
+        padding-block-start: var(--card-copy-padding);
+        padding-inline: var(--card-copy-padding);
+      }
+
+      #links .card > .card-media {
+        inline-size: 100%;
+        margin: 0;
+        border-radius: 0;
+      }
+    }
+  </style>
 </head>
 
 <body>
