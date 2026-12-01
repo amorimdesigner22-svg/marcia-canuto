@@ -678,21 +678,63 @@ html,body,#root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grays
   <style id="marcia-card-mobile-photos">
     @media (max-width: 42rem) {
       #links .card:has(> .card-media) {
-        --card-copy-padding: clamp(0.9rem, 1.3vw, 1.25rem);
+        grid-template-columns: minmax(0, 51.5fr) minmax(0, 48.5fr);
+        grid-template-rows: minmax(0, auto);
+        min-block-size: clamp(9.5rem, 35.75vw, 12.5rem);
+        gap: 0;
         padding: 0;
         overflow: hidden;
       }
 
-      #links .card:has(> .card-media) > .stack {
-        padding-block-start: var(--card-copy-padding);
-        padding-inline: var(--card-copy-padding);
+      #links .card > .stack {
+        grid-area: 1 / 1;
+        align-self: stretch;
+        align-content: center;
+        gap: clamp(0.35rem, 1.45vw, 0.65rem);
+        padding: clamp(0.45rem, 1.75vw, 0.85rem);
+      }
+
+      #links .card h3 {
+        font-size: clamp(1rem, 4.68vw, 1.8rem);
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+      }
+
+      #links .card .stack > p:not(.label) {
+        font-size: clamp(0.6rem, 2.3vw, 0.78rem);
+        line-height: 1.25;
+      }
+
+      #links .card .stack > .label {
+        padding-inline: 0.4rem;
+        font-size: clamp(0.54rem, 1.75vw, 0.65rem);
+      }
+
+      #links .card .gold-action {
+        --circle: clamp(1.25rem, 5.6vw, 1.67rem);
+        --inset: 0.13rem;
+        --shift: calc(var(--circle) + 0.34rem);
+        margin-block-start: 0.15rem;
+        padding-inline: calc(var(--inset) + var(--shift)) clamp(0.4rem, 2vw, 0.85rem);
+        font-size: clamp(0.59rem, 2.55vw, 0.82rem);
+        line-height: 1.15;
+        text-align: start;
       }
 
       #links .card > .card-media {
+        grid-area: 1 / 2;
+        align-self: stretch;
         inline-size: 100%;
+        aspect-ratio: auto;
         margin: 0;
         border-radius: 0;
       }
+
+      #links .card > .card-media::after {
+        background: linear-gradient(90deg, #000, transparent 13%);
+      }
+
+      #links .card > .card-media--about::after { content: none; }
     }
   </style>
   <style id="marcia-contato-rodape">
